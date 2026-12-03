@@ -1,0 +1,3 @@
+import { NextResponse } from 'next/server';import { COOKIE,validToken } from './lib/auth';
+export async function middleware(request){const{pathname}=request.nextUrl,token=request.cookies.get(COOKIE)?.value,valid=token?await validToken(token):false;if(pathname.startsWith('/api/login'))return NextResponse.next();if(pathname==='/'&&valid)return NextResponse.redirect(new URL('/bookings',request.url));if(pathname.startsWith('/api/')&&!valid)return NextResponse.json({error:'سجّل الدخول الأول.'},{status:401});if(pathname!=='/'&&!pathname.startsWith('/api/')&&!valid)return NextResponse.redirect(new URL('/',request.url));return NextResponse.next();}
+export const config={matcher:['/((?!_next/static|_next/image|favicon.ico).*)']};
