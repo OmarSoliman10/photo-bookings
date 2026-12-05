@@ -32,7 +32,7 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 
 لو كلمة مرور Atlas تحتوي رموزًا خاصة، اعمل لها URL encoding داخل `MONGODB_URI`.
 
-لو ظهر الخطأ `querySrv EREFUSED _mongodb._tcp...`، أضف إلى `.env.local` أو إعدادات بيئة النشر السطر `MONGODB_DNS_SERVERS=1.1.1.1,8.8.8.8` ثم أعد تشغيل التطبيق. يستخدم التطبيق خوادم DNS المحددة فقط عند وجود هذا المتغير؛ وإلا يعتمد على DNS الافتراضي للنظام. لو استمر الخطأ، راجع Atlas Network Access أو جرّب شبكة أخرى.
+لو ظهر محليًا الخطأ `querySrv EREFUSED _mongodb._tcp...`، أضف إلى `.env.local` السطر `MONGODB_DNS_SERVERS=1.1.1.1,8.8.8.8` ثم أعد تشغيل `npm run dev`. هذا المتغير مخصص لتطوير Windows المحلي؛ لا تضفه إلى Vercel، فالإنتاج يستخدم DNS الافتراضي للمنصة. لو استمر الخطأ محليًا، راجع Atlas Network Access أو جرّب شبكة أخرى.
 
 ## قاعدة البيانات وتهيئتها
 
